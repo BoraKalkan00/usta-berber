@@ -1,5 +1,143 @@
 // ---- İngilizce çeviri: toEN(türkçe) ----
-const EN_D=`Kuşlar uyanıyor|The birds are waking up
+const EN_D=`Karakterini seç|Choose your character
+Sonra dükkândan değiştirebilirsin.|You can change it later in the shop.
+Bu benim!|That's me!
+10 dakika boyunca 2 kat kazanç!|2x income for 10 minutes!
+10 dakika hızlı çalışırlar|They work fast for 10 min
+10 dakika sürer|Lasts 10 minutes
+2. yumurtacı|2nd egg picker
+3 gaga, 3 karıştırma|3 pecks, 3 shuffles
+8 yeni kuş, yeni bir konak ve çok daha değerli ürünler. Elmasın, albümün, kuşların ve konağının içi seninle gelir; çiftliği orada yeniden kurarsın.|8 new birds, a new mansion and far more valuable goods. Your gems, album, birds and mansion rooms come with you; you build a new farm there.
+Bak, yeni bir şey!|Look, something new!
+Başlangıç paketi|Starter pack
+Bir avuç elmas|Handful of gems
+Biraz daha kalayım|Stay a bit longer
+Bu adaya henüz gitmedin|You haven't been there yet
+Bu bir deneme sürümü, ödeme alınmıyor. Satın alma oyun Google Play'e çıkınca açılacak.|This is a test version and no payment is taken. Purchases will open when the game is on Google Play.
+Bu sefer yardıma geldim. Tırmığı ben tutarım. Gak!|This time I came to help. I'll hold the rake. Caw!
+Bugünkü hediyen hazır|Today's gift is ready
+Burada bile ayçiçeği yetişti! Kuşlar aç kalmayacak.|Sunflowers grow even here! The birds won't go hungry.
+Buz Mavisi|Ice Blue
+Cennet Kuşu|Paradise Bird
+Cıvıltı Çiftliği|Chirpville Farm
+Demek sen de evini kaybettin Kont...|So you lost your home too, Count...
+Denizci|Sailor
+Destansı|Epic
+Destansı kuş!|Epic bird!
+Efsane|Legendary
+Efsane kuş! +1 elmas|Legendary bird! +1 gem
+Dükkân açıldı! Bugünkü hediyen seni bekliyor.|The shop is open! Today's gift is waiting for you.
+Dükkâna dön|Back to shop
+Elmas|Gems
+Elmas hazinesi|Treasure of gems
+Elmas kesesi|Pouch of gems
+Elmas kumbarası|Piggy bank
+Elmas kutusu|Basket of gems
+Elmas sandığı|Chest of gems
+Elmasla bitir|Finish with gems
+Elmasın hepsi oynayarak da kazanılır: bölüm geç, mini oyunları bitir, günlük görevleri yap, efsane kuşları yakala.|You can earn gems just by playing: win levels, finish mini games, do daily tasks and catch legendary birds.
+En yüksek değer|Best value
+En çok seçilen olur|Popular
+Erkek|Boy
+Kız|Girl
+Eşleştirme gücü|Match boosters
+Flamingo|Flamingo
+Gak! Şu mavi olan... çok güzelmiş. Yani bana ne!|Caw! That blue one... is so pretty. I mean, who cares!
+Gak... Üşüdüm. Yanlış anlama, sizi takip etmiyorum. Yolum düştü.|Caw... I'm cold. Don't get me wrong, I'm not following you. I was just passing by.
+Gel bakalım, sana da yer var. Çiftliğin büyümeye devam ediyor! İskeleden yeni adalara da gidebiliriz.|Come on, there's room for you too. Your farm keeps growing! And we can sail to new islands.
+Gözüme kar kaçtı. Ağlamıyorum. Gak!|I got snow in my eye. I'm not crying. Caw!
+Güneş Kuşu|Sun Bird
+Günlük görevler açıldı! Her gün 9 elmas.|Daily tasks are open! 9 gems every day.
+Güçler|Boosters
+Haftada bir kez|Once a week
+Haftanın fırsatı|Deal of the week
+Hediyeni al|Claim your gift
+Her gün bir hediye. Gün kaçırırsan sıfırlanmaz, kaldığın yerden sürer.|One gift every day. Miss a day and nothing resets, you just carry on.
+Hızlı boya|Faster paint
+Hızlı patlatıcı|Faster popper
+Kakadu|Cockatoo
+Kar Adası|Snow Island
+Kar Adası konağı hazır! Kont, bir oda da senin.|The Snow Island mansion is ready! Count, one of the rooms is yours.
+Kar Baykuşu|Snowy Owl
+Kar prensesi|Snow princess
+Kartopu|Snowball
+Karın altından çiçekler çıktı!|Flowers came up from under the snow!
+Kaydını taşı|Move your save
+Kayıt kodu|Save code
+Kodu kopyala|Copy the code
+Kod kopyalandı|Code copied
+Bu kod geçerli değil|This code is not valid
+Kodu kopyala, başka telefonda buraya yapıştır.|Copy the code and paste it here on another phone.
+Konak ısındı. Pencereden bak, kuzey ışıkları!|The mansion is warm now. Look outside, the northern lights!
+Konağın kapısı açıldı! İçini süsle, yıldız kazan.|The mansion door is open! Decorate it and earn stars.
+Kont duvarları tek başına boyadı! Biraz eğri ama kalpten.|The Count painted the walls all by himself! A bit wonky, but from the heart.
+Kostümler|Outfits
+Kostüm|Outfit
+Kovboy|Cowboy
+Kral|King
+Kristal Anka|Crystal Phoenix
+Kumbara 40 elmasta açılır, oynadıkça dolar|It opens at 40 gems and fills up as you play
+Kumbaran hazır|Ready to open
+Kuzey Işığı|Northern Light
+Kıvırcık|Curly
+Kızılgerdan|Robin
+Mango|Mango
+Mini oyunlar açıldı! Her biri 2 elmas.|Mini games are open! 2 gems each.
+Eşleştirme açıldı! Bölüm geç, çiftlikte 2 kat kazan.|Match is open! Win a level and earn 2x on the farm.
+Kuş albümü açıldı! Her yeni kuş çiftlik kazancını %2 artırır.|The bird album is open! Every new bird adds 2% to your farm income.
+Mısır tarlası|Corn field
+Mısır tarlası! Bu makine patlamış mısır yapıyor. Kuşlar da kamyoncular da bayılır.|A corn field! This machine makes popcorn. Birds and truckers both love it.
+Nadir|Rare
+Nar Bülbülü|Ruby Nightingale
+Oynadıkça doluyor|Fills up as you play
+Palmiye Adası|Palm Island
+Papağan|Parrot
+Peki sırada neresi var? Gemi hazır, kaptan!|So where to next? The ship is ready, captain!
+Penguen|Penguin
+Soğukta sıcak patlamış mısır gibisi yok!|Nothing beats hot popcorn in the cold!
+Sıradan|Common
+Tavşan|Bunny
+Taşıma +8|Carry +8
+Tepeden bakınca üç konak da görünüyor. Biz yaptık bunu.|From the hill you can see all three mansions. We built that.
+Titreşim: Açık|Vibration: On
+Titreşim: Kapalı|Vibration: Off
+Bildirim: Açık|Notifications: On
+Bildirim: Kapalı|Notifications: Off
+Sana haber verelim mi?|Shall we let you know?
+Olur, haber ver|Yes, let me know
+Şimdi değil|Not now
+Tukan|Toucan
+Turbo|Turbo
+Turkuaz|Turquoise
+Tüy Yolu açıldı! Oynadıkça ödül topla.|The Feather Road is open! Collect rewards as you play.
+Yalnız bir kez|One time only
+Yapıştırdığım kodu yükle|Load the pasted code
+Yarın yine gel|Come back tomorrow
+Yarışçı|Racer
+Yelken aç|Set sail
+Yelken aç!|Set sail!
+Yeni ada|New island
+Yumurta kümesi|Egg nests
+Yumurta kümesi açıldı! Yumurtaları topla, boya makinesi hepsini rengârenk yapsın. En değerli ürünümüz bu.|The egg nests are open! Collect the eggs and let the machine paint them. They're our most valuable product.
+Yumurtacı|Egg picker
+Çöl gezgini|Desert explorer
+Örgülü|Braids
+Üç ada, üç konak, bir sürü dost. Annen seninle gurur duyardı.|Three islands, three mansions and so many friends. Your mother would be proud of you.
+İşçi turbosu|Worker turbo
+İşçiler 10 dakika turbo hızda!|Workers are on turbo for 10 minutes!
+Şenlik|Festival
+Hafta sonu şenliği: efsane kuşlar 4 kat daha sık geliyor!|Weekend festival: legendary birds come 4 times more often!
+Şey... Benim eski yuvam da böyle bir çatının altındaydı.|Well... my old nest was under a roof like this too.
+Hoş geldin hediyen: 20 elmas ve 30 dakika 2 kat kazanç!|Your welcome back gift: 20 gems and 30 minutes of 2x income!
+Adanın bütün kuşları tamam! +30 elmas|All birds of this island collected! +30 gems
+Altın biletin açıldı!|Your golden ticket is active!
+Albümdeki kuş|Birds in album
+Eşleştir, çiftlikte 2 kat kazan|Match and earn 2x on the farm
+5 hamle ekleyip devam edebilirsin.|Add 5 moves and keep going.
+Kazandığın seri sıfırlanır.|Your win streak resets.
+Usta|Master
+2 kat|2x
+Kuşlar uyanıyor|The birds are waking up
 Eşleştir|Match
 Mini oyun|Mini games
 Konak|Mansion
@@ -71,13 +209,13 @@ Merhaba, ben geldim!|Hello, here I am!
 Kuşuna bir isim ver.|Give your bird a name.
 Kuşunun adı|Your bird's name
 Adını koy|That's the name
-Şimdi çayıra gir, kuşları ağınla yakala. Kafese bırak, tezgâha taşı, kamyonlara sat!|Now go to the meadow and catch birds with your net. Drop them at the cage, carry them to the counter and sell them to the trucks!
+Şimdi çayıra gir, kuşları ağınla yakala. Kafese bırak, tezgâha taşı, kamyonlarla yeni yuvalarına gönder!|Now go to the meadow and catch birds with your net. Drop them at the cage, carry them to the counter and send them to their new homes!
 Gak! Bir çocukla bir yavru kuş mu kurtaracak burayı? Güldürme beni.|Caw! A kid and a baby bird will save this place? Don't make me laugh.
 Sen ona bakma. Sarı oku takip et, biz yanındayız.|Never mind him. Follow the yellow arrow, we're with you.
 Artık çiftlikte hep yanında olacak.|It will always be by your side on the farm.
 Ben hazırım!|I'm ready!
 Bak şu işe! Kasiyer tezgâhta, artık satışı o yapacak. Sen kuş toplamaya bak.|Look at that! The cashier will handle the sales now. You go and catch more birds.
-Bahçe yeniden çiçek açtı! Burası eskiden Cıvıltı Konağı'ydı. Şehrin bütün kuşları burada şarkı söylerdi.|The garden is in bloom again! This used to be Chirpy Manor. Every bird in the city came here to sing.
+Bahçe yeniden çiçek açtı! Burası eskiden Cıvıltı Konağı'ydı. Şehrin bütün kuşları burada şarkı söylerdi.|The garden is in bloom again! This used to be Chirpville Manor. Every bird in the city came here to sing.
 Gak! Boşuna uğraşma ufaklık. Bu harabeyi yakında ben alacağım, yerine otopark yapacağım!|Caw! Don't waste your time, kid. I'll buy this ruin soon and build a car park!
 Kara Kont'a kulak asma. Konağı tamamen onarırsak burayı kimse alamaz.|Don't listen to Count Crow. If we restore the whole mansion, nobody can take it.
 Ayçiçeği tarlası açıldı! Çiçekleri topla, değirmen yem çuvalına çevirsin. Yem, kuştan çok daha pahalı satılır.|The sunflower field is open! Harvest the flowers and the mill turns them into bags of seed. Seed sells for much more than birds.
@@ -344,9 +482,9 @@ Ay ışığı ve ateş böcekleri|Moonlight and fireflies
 Pim Çek|Pull the Pin
 Güçlü Kuş|Mighty Bird
 Bugünlük bu kadar|That's all for today`,
-EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[
+EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Kasalar dolunca ve günlük hediyen hazır olunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when the registers are full and when your daily gift is ready. Twice a day at most, never at night.'],[/^([\d.,]+[BM]?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
 [/^Seviye (\d+)$/,'Level $1'],[/^Bölüm (\d+)$/,'Level $1'],[/^Seri (\d+)$/,'Streak $1'],[/^(\d+)\. oyun$/,'Game $1'],[/^(\d+)\. (Pim Çek|Güçlü Kuş)$/,(m,a,b)=>a+'. '+toEN(b)],
-[/^(\d+) yıldız · (.+)$/,'$1 stars · $2'],[/^Memnun oldum (.+?)! Şu eski Cıvıltı Konağı.*$/,"Nice to meet you, $1! That old Chirpy Manor has been empty for years. And its garden is full of budgies."],[/^(.+)! Ne güzel isim\. Bak, omzuna kondu bile\.$/,'$1! What a lovely name. Look, it already sits with you.'],
+[/^(\d+) yıldız · (.+)$/,'$1 stars · $2'],[/^Memnun oldum (.+?)! Şu eski Cıvıltı Konağı.*$/,"Nice to meet you, $1! That old Chirpville Manor has been empty for years. And its garden is full of budgies."],[/^(.+)! Ne güzel isim\. Bak, omzuna kondu bile\.$/,'$1! What a lovely name. Look, it already sits with you.'],
 [/^Artık (\d+) tane taşıyabilirsin!$/,'You can carry $1 now!'],[/^Biraz daha sat, (.+) eksik$/,'Sell a bit more, you need $1'],[/^Biraz daha tüy gerek: (.+) eksik\. Bölüm oyna, kazan!$/,'You need $1 more. Play a level to earn it!'],[/^Hoş geldin (.+)!$/,'Welcome back, $1!'],
 [/^(\d+) dakika sonra bir can gelir.*$/,'A new life arrives in $1 min. Grow your farm in the meantime.'],[/^Çiftlik seviyesi (\d+)$/,'Farm level $1'],[/^(\d+) elmas$/,'$1 gems'],[/^([\d.,]+) tüy$/,'$1 cash'],[/^(\d\/\d) canın var$/,'You have $1 lives'],[/^Resim (\d+)$/,'Avatar $1'],
 [/^Bölüm (\d+) tamam!$/,'Level $1 complete!'],[/^(\d+) hamle artırdın\. (?:Seri: (\d)( \(en yüksek\))?)?$/,(m,a,b,c)=>a+' moves left over.'+(b?' Streak: '+b+(c?' (max)':''):'')],[/^Seri: (\d)( \(en yüksek\))?$/,(m,b,c)=>'Streak: '+b+(c?' (max)':'')],[/^Dükkâna yeni kuş geldi:$/,'New bird in the shop:'],[/^\+1 elmas ve çiftlikte.*$/,'+1 gem and 2 minutes of 2x earnings on the farm!'],

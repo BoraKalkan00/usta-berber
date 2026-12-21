@@ -59,7 +59,7 @@ function wingGeo(B,sx){const m=lin(B.m),w=lin(B.w),b=lin(B.b),F=[],O=[];const ad
  f.morphAttributes.position=[o.attributes.position];f.morphAttributes.normal=[o.attributes.normal];return f}
 const cacheG={};
 function birdGeo(i){if(cacheG[i])return cacheG[i];const B=BIRDS[i],h=lin(B.h),b=lin(B.b),b2=lin(B.b2||B.b),w=lin(B.w),m=lin(B.m),ye=lin('#fff27d'),G={};
- const body=warp(new T.SphereGeometry(1,56,42),v=>{const y=v.y,u=Math.max(0,-y-.1);v.x*=.47*(1-.32*u*u+.04*y);v.z*=.45*(1-.1*u);if(v.z>0)v.z+=.09*(1-y*y)*v.z/.45;v.z-=u*u*.38;v.y=y*.66});
+ const body=warp(new T.SphereGeometry(1,72,66),v=>{const y=v.y,u=Math.max(0,-y-.1);v.x*=.47*(1-.32*u*u+.04*y);v.z*=.45*(1-.1*u);if(v.z>0)v.z+=.09*(1-y*y)*v.z/.45;v.z-=u*u*.38;v.y=y*.66});
  paint(body,(x,y,z)=>{let c=mixc(b2,b,(y+.5)/.7);c=mixc(c,h,(y-.36)*7);if(z>.1)c=mixc(c,lin('#ffffff'),.16*Math.max(0,z-.1)*2.2);if(B.pied&&Math.sin(x*7+2)+Math.sin(y*9+1)>.75)c=ye;if(z<-.12&&y>-.15)c=Math.sin(y*46+Math.abs(x)*7)>.1?m:w;return c});
  body.attributes.uv&&0;G.body=merge([body]);
  const head=warp(new T.SphereGeometry(1,96,72),v=>{const z=v.z,y=v.y;v.x*=.475-.03*Math.max(0,y);v.y*=.445;v.z*=.455;if(z>0&&y<.2)v.z+=.03*z;if(y<-.35)v.multiplyScalar(1+.03*(-.35-y))});
@@ -70,10 +70,10 @@ function birdGeo(i){if(cacheG[i])return cacheG[i];const B=BIRDS[i],h=lin(B.h),b=
  if(B.crest)for(let k=0;k<7;k++){const a=(k-3)*.3;H.push(tube([[Math.sin(a)*.1,.36,.1-k%2*.06],[Math.sin(a)*.24,.62,.06],[Math.sin(a)*.42,.7+.08*Math.cos(a),-.1]],[.05,.06,.008],k%2?B.b:B.b2||B.h,8,8,.6))}
  G.head=merge(H);const hs=G.hs;
  for(const s of[-1,1])hs.push(ball(s*.215,.075,.325,.142,.155,.12,'#ffffff',26));
- G.hard=merge(hs);
+ hs.push(ball(0,-.115,.425,.07,.05,.05,'#7a1626',12));G.hard=merge(hs);
  G.iris=merge([ball(0,0,0,.098,.108,.04,B.e||'#4a2a12',22),ball(0,0,.012,.07,.08,.04,'#120a14',20),ball(-.03,.042,.044,.026,.03,.014,'#ffffff',10),ball(.032,-.035,.045,.012,.013,.008,'#ffffff',8)]);
  G.lid=paint(new T.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI/2).scale(.153,.165,.133),mixf(h,m,.12));
- G.jaw=tube([[0,-.13,.4],[0,-.17,.5],[0,-.15,.555]],[.075,.055,.012],'#d9701a',8,10);
+ G.jaw=tube([[0,-.03,0],[0,-.07,.09],[0,-.055,.14]],[.07,.05,.012],'#d9701a',8,10);/*mHinge*/
  G.wl=wingGeo(B,-1);G.wr=wingGeo(B,1);
  const tl=[],tc=lin(B.t);for(let k=0;k<7;k++){const a=(k-3);const g=feather(.98-Math.abs(a)*.11,.075,tc,mixc(tc,lin('#ffffff'),.22));g.rotateY(Math.PI/2);g.rotateZ(a*.055);g.translate(a*.026,0,-Math.abs(a)*.014);tl.push(g)}G.tail=merge(tl);
  const ft=[];for(const s of[-1,1]){ft.push(tube([[s*.15,.2,-.02],[s*.15,.03,0]],[.05,.04],'#e89a90',4,8));for(const a of[-.4,0,.4])ft.push(tube([[s*.15,.045,0],[s*.15+Math.sin(a)*.1,.06,.1],[s*.15+Math.sin(a)*.17,-.02,.17]],[.036,.036,.018],'#f0a99e',6,7))}G.feet=merge(ft);
@@ -99,5 +99,5 @@ class Bird3D{constructor(i,sh=true){const B=BIRDS[i],G=birdGeo(i),o=this;o.B=B;o
  pose(){const p=this.p,o=this,f=p.fly;o.body.rotation.x=p.lean+f*.75;o.body.position.y=.74+f*.1;o.head.rotation.set(-p.lean*.9-f*.62+p.hx,p.hy,p.hz);o.feet.position.y=f*.35;o.feet.position.z=-f*.1;o.feet.rotation.x=f*.9;
   const s=p.sq;o.sq.scale.set(1+s*.5,1-s,1+s*.5);
   o.wings.forEach((w,j)=>{const d=j?1:-1,op=Math.max(f,p.wing);w.morphTargetInfluences[0]=op;w.rotation.set(0,d*op*(p.flap*1.05+.1),d*(op>f?(op-f)*.7:0))});
-  o.tail.rotation.x=.5-f*.35+p.tail;o.jaw.rotation.x=p.jaw*.5;o.jaw.position.y=-p.jaw*.05;
+  o.tail.rotation.x=.5-f*.35+p.tail;o.jaw.rotation.x=p.jaw*.42;o.jaw.position.set(0,-.1-p.jaw*.012,.4);
   for(const e of o.eyes){e.p.rotation.set(-p.ly*.35,p.lx*.4+e.s*.2,0);const l=Math.max(p.lid,0);e.l.rotation.x=-1.25+l*1.95;e.l.visible=true}}}

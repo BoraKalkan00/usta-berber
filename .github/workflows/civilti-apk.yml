@@ -1,0 +1,36 @@
+name: Civilti APK
+on:
+  push:
+    branches: [main]
+    paths: ['civilti/**','civilti-android/**','.github/workflows/civilti-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - name: Projeyi hazirla
+        working-directory: civilti-android
+        env: {NO: '${{ github.run_number }}'}
+        run: |
+          pip install pillow --break-system-packages
+          npm install --no-audit --no-fund
+          cp -r ../civilti www
+          npx cap add android
+          python3 hazirla.py
+          npx cap sync android
+      - name: Derle
+        working-directory: civilti-android/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Yayinla
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          cp civilti-android/android/app/build/outputs/apk/debug/app-debug.apk CiviltiKonagi.apk
+          gh release view civilti-deneme >/dev/null 2>&1 || gh release create civilti-deneme --prerelease --title "Civilti Konagi deneme" --notes "Deneme APK dosyasi"
+          gh release upload civilti-deneme CiviltiKonagi.apk --clobber
