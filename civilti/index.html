@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Cıvıltı Konağı</title>
+<meta name="claude:search" content="Hareket çubuğuyla oynanan 3D kuş çiftliği oyunu: kuş yakala, kafese koy, kamyonlara sat, işçi al, yeni alan aç ve eski konağı onar. Yanında 40 eşleştirme bölümü, pim çekme ve sayı bulmacaları, konak süsleme, profil ve dükkân var. Yumurtadan çıkan kendi kuşuna isim verirsin. A cartoon-style 3D budgie farm tycoon in Turkish and English with joystick control, a pet bird, match-3, mini games, album and daily tasks.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Kuş yakala, sat, çiftliğini büyüt! 3D kuş çiftliği oyunu.">
+<meta property="og:title" content="Cıvıltı Konağı"><meta property="og:description" content="Kuş yakala, sat, çiftliğini büyüt! Kurulum yok, tıkla oyna."><meta property="og:image" content="https://borakalkan00.github.io/usta-berber/civilti/kapak.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#3a1145"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="app">
+ <canvas id="gl"></canvas><canvas id="fx"></canvas>
+ <div id="bubbles"></div>
+ <div class="hud" id="home" hidden>
+  <div class="row"><button class="pill" id="pF"><canvas class="ic" data-i="coin"></canvas><span id="hF">0</span></button>
+   <button class="pill grow" id="pC"><canvas class="ic" data-i="star"></canvas><span class="bar"><b id="cB"></b><em id="hC"></em></span></button>
+   <button class="pill rnd" id="bSet" aria-label="Ayarlar"><i></i><i></i><i></i></button></div>
+  <div class="row" style="align-items:flex-start"><button id="quest"></button><button id="hFa"><canvas data-i="cage"></canvas>Çiftlik</button></div>
+  <div style="flex:1"></div>
+  <button class="big y" id="play"><span>Oyna</span><small>Bölüm 1</small></button>
+  <div class="row nav"><button id="bBird"><canvas data-i="bird"></canvas>Kuşlar</button><button id="bDec"><canvas data-i="decor"></canvas>Eşyalar</button><button id="bFeed"><canvas data-i="seed"></canvas>Yem ver</button><button id="bGift"><canvas data-i="gift"></canvas>Hediye<u id="gDot"></u></button></div>
+ </div>
+ <div class="hud" id="farm" hidden>
+  <div class="row"><button id="fAv" aria-label="Profil"><canvas></canvas><b id="fLv">1</b></button><button class="pill grow2" id="fF"><canvas class="ic" data-i="cash"></canvas><span id="ffN">0</span></button><button class="pill grow2" id="fG"><canvas class="ic" data-i="gem"></canvas><span id="fgN">0</span><em>+</em></button><button class="pill rnd" id="fSe" aria-label="Ayarlar"><i></i><i></i><i></i></button></div>
+  <button id="fNx"><canvas></canvas><span><b></b><u><i></i><em></em></u></span></button>
+  <div id="fBo" hidden></div>
+  <div id="side"><button id="bGv"><canvas data-i="task"></canvas><span>Görev</span><u id="gvDot"></u></button><button id="bAl"><canvas data-i="album"></canvas><span>Albüm</span></button><button id="bYo"><canvas data-i="road"></canvas><span>Yol</span><u id="yoDot"></u></button></div>
+  <div style="flex:1"></div>
+  <div class="row nav" id="fNav"><button id="fPl"><canvas data-i="rain"></canvas>Eşleştir<small>Bölüm 1</small></button><button id="fMi"><canvas data-i="pin"></canvas>Mini oyun<u id="fmDot"></u></button><button id="fKo"><canvas data-i="mansion"></canvas>Konak</button><button id="fSh"><canvas data-i="gift"></canvas>Dükkân<u id="fDot"></u></button></div>
+ </div>
+ <div class="hud" id="mini" hidden><div class="row"><button class="pill rnd big0" id="miX" aria-label="Çiftliğe dön">×</button><div class="pill" id="miT" style="padding-left:14px"></div><button class="pill" id="miR" style="padding-left:14px">Baştan</button></div></div>
+ <div class="hud" id="game" hidden>
+  <div class="top"><div id="mv"></div><div id="goals"></div><button id="bQuit" aria-label="Bölümden çık">×</button></div>
+  <div class="row nav" id="tools"><button id="help"><b></b><canvas data-i="bird"></canvas><span>Kuş yardımı</span></button><button id="peck"><canvas data-i="beak"></canvas><span>Gaga<small>120</small></span></button><button id="mix"><canvas data-i="mix"></canvas><span>Karıştır<small>80</small></span></button></div>
+ </div>
+ <div id="talk" hidden><canvas></canvas><div><b></b><p></p><small>Devam etmek için dokun</small></div></div>
+ <div id="veil" hidden><div id="dlg" role="dialog" aria-modal="true"></div></div>
+ <div id="toast" role="status"></div>
+ <div id="load"><h1>Cıvıltı<br>Konağı</h1><div class="lb"><b></b></div><p>Kuşlar uyanıyor</p></div>
+</div>
+<script src="three.min.js"></script>
+<script src="engine.js"></script><script src="birds.js"></script><script src="look.js"></script><script src="world.js"></script><script src="lang.js"></script><script src="models.js"></script><script src="farm.js"></script><script src="mini.js"></script><script src="game.js"></script>
+</body></html>
