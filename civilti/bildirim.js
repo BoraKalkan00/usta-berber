@@ -4,7 +4,7 @@ const BIL=(()=>{const P=()=>{const c=window.Capacitor;if(!c?.isNativePlatform?.(
 const nazik=d=>{const h=d.getHours();if(h>=22){d.setDate(d.getDate()+1);d.setHours(10,20,0,0)}else if(h<10)d.setHours(10,20,0,0);return d};
 // durum: {kus, ad, can(dakika), hediye, dil}
 function plan(s){const now=Date.now(),n=(tr,en)=>s.dil=='en'?en:tr,L=[],add=(ms,t,b)=>{const at=nazik(new Date(now+ms));L.push({at,title:t,body:b})};const k=s.kus||n('Kuşun','Your bird');
- if(s.can)add(Math.max(5,s.can)*6e4,n('Canların doldu!','Your lives are full!'),n(`${k} yeni bir eşleştirme bölümü için hazır.`,`${k} is ready for a new match level.`));
+ 
  const y=new Date(now+864e5);y.setHours(Math.max(11,Math.min(20,new Date(now).getHours())),5,0,0);L.push({at:y,title:n('Bugünkü hediyen hazır','Today\'s gift is ready'),body:n(`${s.gun}. gün hediyesi seni bekliyor: ${s.hediye}`,`Day ${s.gun} gift is waiting: ${s.hediye}`)});
  const h=new Date(now),c=(6-h.getDay()+7)%7||7;h.setDate(h.getDate()+c);h.setHours(12,0,0,0);L.push({at:h,title:n('Hafta sonu kuş şenliği!','Weekend bird festival!'),body:n('Efsane kuşlar bugün 4 kat daha sık geliyor. Ağını kap!','Legendary birds show up 4 times more often today. Grab your net!')});
  add(3*864e5,n(`${k} seni özledi`,`${k} misses you`),var1([n('Çiftlik sensiz çok sessiz. Bir uğra, çok sevinecek.','The farm is so quiet without you. Drop by for a minute.'),n('Kara Kont bahçede dolaşıyormuş. Gözün üstünde olsun!','Count Crow was seen in the garden. Keep an eye on him!')]));
