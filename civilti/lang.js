@@ -1,5 +1,45 @@
 // ---- İngilizce çeviri: toEN(türkçe) ----
-const EN_D=`Karakterini seç|Choose your character
+const EN_D=`
+Çiftlik molada|The farm is resting
+Devam etmek için dokun|Tap to continue
+KASA DOLU|CASH FULL
+Yokken para birikmesi kaldırıldı, paran dengelendi|Money no longer piles up while you are away, so your cash was rebalanced
+Oyun başka sekmede açık|The game is open in another tab
+İlerlemen karışmasın diye burada durdum.|I stopped here so your progress doesn't get mixed up.
+Burada devam et|Continue here
+Sesler|Sounds
+Müzik|Music
+Titreşim|Vibration
+Pil tasarrufu|Battery saver
+Bildirimler|Notifications
+Nasıl oynanır?|How to play
+Çayırda gez, kuşlar ağına kendiliğinden girer.|Walk around the meadow and your net catches birds by itself.
+Kuşları kesik çizgili alana bırak, kafesleri tepsiden al.|Drop the birds on the dashed area, then take the cages from the tray.
+SAT karosunda dur, sonra paraları topla.|Stand on the SELL tile, then collect the cash.
+Yeşil karoların üstünde durup işçi ve makine al.|Stand on the green tiles to buy workers and machines.
+Eşleştirme bölümü geç, çiftlikte 2 kat kazan.|Win a match level and earn 2x on the farm.
+Yeni kuşları kendin yakala, albüm kazancını artırır.|Catch new birds yourself, the album raises your income.
+Çıkmak için bir daha geri bas|Press back again to leave
+Telefon ayarlarından bildirim izni vermelisin|Please allow notifications in your phone settings
+Bunu elmasla hemen bitirmek istiyor musun?|Finish this right now with gems?
+Kuşuna arkadaş al|Get your bird a friend
+Elmasın yetmiyor. Bölüm geç, mini oyun kazan, efsane kuş yakala!|Not enough gems. Win levels and mini games, or catch a legendary bird!
+Bir can gider ve kazandığın seri sıfırlanır.|You lose a life and your win streak.
+Başarım|Goals
+50 kuş ve ürün yakala|Catch 50 birds and goods
+500 kuş ve ürün yakala|Catch 500 birds and goods
+3000 kuş ve ürün yakala|Catch 3000 birds and goods
+100 ürün sat|Sell 100 goods
+1000 ürün sat|Sell 1000 goods
+5000 ürün sat|Sell 5000 goods
+8 farklı kuş bul|Find 8 different birds
+24 farklı kuş bul|Find 24 different birds
+10 bölüm geç|Win 10 levels
+40 bölüm geç|Win 40 levels
+Bütün mini oyunları bitir|Finish all mini games
+Kuşlarını 50 kez sev|Pet your birds 50 times
+Yeni bir adaya git|Sail to a new island
+7 gün hediye al|Claim 7 daily giftsKarakterini seç|Choose your character
 Sonra dükkândan değiştirebilirsin.|You can change it later in the shop.
 Bu benim!|That's me!
 10 dakika boyunca 2 kat kazanç!|2x income for 10 minutes!
@@ -482,7 +522,7 @@ Ay ışığı ve ateş böcekleri|Moonlight and fireflies
 Pim Çek|Pull the Pin
 Güçlü Kuş|Mighty Bird
 Bugünlük bu kadar|That's all for today`,
-EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Kasalar dolunca ve günlük hediyen hazır olunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when the registers are full and when your daily gift is ready. Twice a day at most, never at night.'],[/^([\d.,]+[BM]?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
+EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Günlük hediyen hazır olunca ve canların dolunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready and when your lives are full. Twice a day at most, never at night.'],[/^Yarım kalan ödülün eklendi: (.+)$/,'Your unclaimed reward was added: $1'],[/^Geçen sezondan kalan ödülün: (.+)$/,'Left over from last season: $1'],[/^İlerlemen bu cihazda saklanır\. Sürüm (.+)$/,'Your progress is stored on this device. Version $1'],[/^([\d.,]+(?:B|M|Mr)?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
 [/^Seviye (\d+)$/,'Level $1'],[/^Bölüm (\d+)$/,'Level $1'],[/^Seri (\d+)$/,'Streak $1'],[/^(\d+)\. oyun$/,'Game $1'],[/^(\d+)\. (Pim Çek|Güçlü Kuş)$/,(m,a,b)=>a+'. '+toEN(b)],
 [/^(\d+) yıldız · (.+)$/,'$1 stars · $2'],[/^Memnun oldum (.+?)! Şu eski Cıvıltı Konağı.*$/,"Nice to meet you, $1! That old Chirpville Manor has been empty for years. And its garden is full of budgies."],[/^(.+)! Ne güzel isim\. Bak, omzuna kondu bile\.$/,'$1! What a lovely name. Look, it already sits with you.'],
 [/^Artık (\d+) tane taşıyabilirsin!$/,'You can carry $1 now!'],[/^Biraz daha sat, (.+) eksik$/,'Sell a bit more, you need $1'],[/^Biraz daha tüy gerek: (.+) eksik\. Bölüm oyna, kazan!$/,'You need $1 more. Play a level to earn it!'],[/^Hoş geldin (.+)!$/,'Welcome back, $1!'],

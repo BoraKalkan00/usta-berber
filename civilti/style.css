@@ -97,3 +97,13 @@ button.rw{font:inherit}.rw.g canvas{filter:none}.rw.g:disabled{opacity:.8}.rw.g.
 #tools small.el::before{content:'◆';color:#c03bd6;margin-right:2px}.gec{position:absolute;inset:0;z-index:30;background:#2f7fe0;animation:gc .85s ease-in both}@keyframes gc{from{clip-path:circle(0 at 50% 60%)}to{clip-path:circle(130% at 50% 60%)}}
 .sec canvas{transform:scale(1.42) translateY(-1%)}.al .lk>canvas:first-child{background:none!important;filter:brightness(0) opacity(.3)}.al .lk{background:#f3e3f3}.off>div{min-width:0}.off b{font-size:19px}
 .nav button{max-width:122px}.nav{justify-content:center}
+
+/* 1.2 düzeltmeleri */
+#fgN,#ffN{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill.grow2{min-width:0}.pf>div:last-child{min-width:0}.pf b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hC{white-space:nowrap}
+#fAv{position:relative}#avDot,.tabs u{position:absolute;top:-5px;left:-5px;width:18px;height:18px;border-radius:50%;background:#f2304a;border:3px solid #fff}.tabs button{position:relative}.tabs u{left:auto;right:2px;top:2px;width:12px;height:12px;border-width:2px}
+.set{grid-template-columns:1fr 1fr}.set .big{font-size:16px;min-height:52px;padding:4px 6px;line-height:1.1}.set .note{grid-column:1/-1}.tg{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border-radius:18px;min-height:56px;padding:4px 12px;box-shadow:0 4px 0 #ecd2ec;text-align:left}.tg b{font-size:16px;line-height:1.1}.tg i{width:46px;height:27px;border-radius:14px;background:#cdbccd;flex:none;position:relative}.tg i::after{content:'';position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .15s}.tg.on i{background:#3fb01f}.tg.on i::after{left:22px}
+.na .tk b{font-size:16px;line-height:1.25;flex:1}
+#toast.game{bottom:auto;top:calc(104px + env(safe-area-inset-top));font-size:15px}
+#dik{display:none}@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#dik{display:grid;place-content:center;justify-items:center;position:fixed;inset:0;z-index:40;background:#3a1145;color:#fff;font-size:24px;font-weight:800}#dik b{font-size:70px;line-height:1}}
+@media(max-width:345px){#tools canvas{display:none}#tools button{justify-content:center}.off{flex-wrap:wrap;justify-content:center}.off>canvas{width:64px;height:64px}#home #hC{font-size:12px}}
+@media(max-width:365px){.set{grid-template-columns:1fr}.tg{min-height:48px}#fG em{display:none}.set .big{min-height:46px}}

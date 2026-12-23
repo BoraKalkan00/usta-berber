@@ -6,7 +6,7 @@
 <meta name="description" content="Kuş yakala, sat, çiftliğini büyüt! 3D kuş çiftliği oyunu.">
 <meta property="og:title" content="Cıvıltı Konağı"><meta property="og:description" content="Kuş yakala, sat, çiftliğini büyüt! Kurulum yok, tıkla oyna."><meta property="og:image" content="https://borakalkan00.github.io/usta-berber/civilti/kapak.jpg"><meta property="og:type" content="website">
 <meta name="theme-color" content="#3a1145"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png"><link rel="manifest" href="manifest.json"><link rel="preload" as="image" href="kapak/sahne.webp">
-<link rel="stylesheet" href="style.css?v=1797895523">
+<link rel="stylesheet" href="style.css?v=1798031959">
 </head><body>
 <div id="app">
  <canvas id="gl"></canvas><canvas id="fx"></canvas>
@@ -21,7 +21,7 @@
   <div class="row nav"><button id="bBird"><canvas data-i="bird"></canvas>Kuşlar</button><button id="bDec"><canvas data-i="decor"></canvas>Eşyalar</button><button id="bFeed"><canvas data-i="seed"></canvas>Yem ver</button><button id="bGift"><canvas data-i="gift"></canvas>Hediye<u id="gDot"></u></button></div>
  </div>
  <div class="hud" id="farm" hidden>
-  <div class="row"><button id="fAv" aria-label="Profil"><canvas></canvas><b id="fLv">1</b></button><button class="pill grow2" id="fF"><canvas class="ic" data-i="cash"></canvas><span id="ffN">0</span></button><button class="pill grow2" id="fG"><canvas class="ic" data-i="gem"></canvas><span id="fgN">0</span><em>+</em></button><button class="pill rnd" id="fSe" aria-label="Ayarlar"><i></i><i></i><i></i></button></div>
+  <div class="row"><button id="fAv" aria-label="Profil"><canvas></canvas><b id="fLv">1</b><u id="avDot" hidden></u></button><button class="pill grow2" id="fF"><canvas class="ic" data-i="cash"></canvas><span id="ffN">0</span></button><button class="pill grow2" id="fG"><canvas class="ic" data-i="gem"></canvas><span id="fgN">0</span><em>+</em></button><button class="pill rnd" id="fSe" aria-label="Ayarlar"><i></i><i></i><i></i></button></div>
   <button id="fNx"><canvas></canvas><span><b></b><u><i></i><em></em></u></span></button>
   <div id="fBo" hidden></div>
   <div id="fTu" hidden></div>
@@ -40,6 +40,7 @@
  <div id="talk" hidden><canvas></canvas><div><b></b><p></p><small>Devam etmek için dokun</small></div></div>
  <div id="veil" hidden><div id="dlg" role="dialog" aria-modal="true"></div></div>
  <div id="toast" role="status"></div>
+ <div id="dik"><b>↻</b><span></span></div>
  <div id="load">
   <div class="stage"><img src="kapak/sahne.webp" alt="" fetchpriority="high"><img class="kus" src="kapak/kus12.webp" alt="" style="left:61.23%;top:29.32%;width:38.77%;animation-duration:2.10s;animation-delay:-0.0s"><img class="kus" src="kapak/kus0.webp" alt="" style="left:0%;top:34.44%;width:24.44%;animation-duration:2.47s;animation-delay:-0.6s"><img class="kus" src="kapak/kus6.webp" alt="" style="left:20.19%;top:29.57%;width:30.25%;animation-duration:2.84s;animation-delay:-1.2s"><img class="kus" src="kapak/kus4.webp" alt="" style="left:47.1%;top:31.05%;width:19.14%;animation-duration:3.21s;animation-delay:-1.8s"><img class="kus" src="kapak/kus1.webp" alt="" style="left:53.09%;top:42.31%;width:33.27%;animation-duration:3.58s;animation-delay:-2.4s"></div>
   <div class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -48,9 +49,9 @@
   <div class="std"><div><svg viewBox="0 0 64 64" width="74" height="74" aria-hidden="true"><path d="M8 40C8 22 22 10 38 12c4-5 10-6 14-4-2 2-3 4-3 7 6 5 8 13 5 22-4 12-18 19-32 16-5-1-9-3-12-6l-8 1z" fill="#ffc21f"/><circle cx="41" cy="25" r="5" fill="#3a1145"/><circle cx="42.700" cy="23.300" r="1.700" fill="#fff"/><path d="M53 24l9 5-9 5z" fill="#ff6b57"/><path d="M18 36c8 2 15-1 19-8 2 12-5 19-15 18-5 0-6-6-4-10z" fill="#ff8f2e"/></svg><b>BORA GAMES</b></div></div>
  </div>
  <script>{let l='';try{const s=JSON.parse(localStorage.getItem('civilti-konagi-1')||'null');l=s&&(s.dil||s.name&&'tr')}catch{}
- l=l||((navigator.language||'tr').startsWith('tr')||/Istanbul|Nicosia|Famagusta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'tr':'en');document.getElementById('lgo').src='kapak/logo-'+l+'.webp';
- const T={tr:['Altın kuş çok nadirdir. Görürsen hemen yakala!','Kuşuna dokun, sevilince çok mutlu olur.','Eşleştirme bölümü geçince çiftlikte 2 kat kazanırsın.','Hediye balonunu kaçırma, üstüne dokun!','Taşıyıcı alırsan kafesleri senin yerine taşır.'],en:['The golden bird is very rare. Catch it when you see it!','Tap your bird, it loves being petted.','Win a match level to earn double on the farm.','Tap the gift balloon before it flies away!','Hire a carrier to move the cages for you.']}[l],e=document.getElementById('ltip');let i=Math.floor(Math.random()*5);const f=()=>{e.textContent=T[i++%5]};f();const k=setInterval(()=>e.isConnected?f():clearInterval(k),2600);window.__t0=performance.now()}</script>
+ l=l||((navigator.language||'tr').startsWith('tr')||/Istanbul|Nicosia|Famagusta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'tr':'en');document.querySelector('#dik span').textContent=l=='en'?'Please turn your phone upright':'Telefonunu dik tut';document.getElementById('lgo').src='kapak/logo-'+l+'.webp';
+ const T={tr:['Efsane kuş çok nadirdir. Görürsen hemen yakala!','Kuşuna dokun, sevilince çok mutlu olur.','Eşleştirme bölümü geçince çiftlikte 2 kat kazanırsın.','Hediye balonunu kaçırma, üstüne dokun!','Taşıyıcı alırsan kafesleri senin yerine taşır.'],en:['Legendary birds are very rare. Catch it when you see it!','Tap your bird, it loves being petted.','Win a match level to earn double on the farm.','Tap the gift balloon before it flies away!','Hire a carrier to move the cages for you.']}[l],e=document.getElementById('ltip');let i=Math.floor(Math.random()*5);const f=()=>{e.textContent=T[i++%5]};f();const k=setInterval(()=>e.isConnected?f():clearInterval(k),2600);window.__t0=performance.now()}</script>
 </div>
-<script src="three.min.js?v=1797895523"></script>
-<script src="engine.js?v=1797895523"></script><script src="birds.js?v=1797895523"></script><script src="look.js?v=1797895523"></script><script src="world.js?v=1797895523"></script><script src="muzik.js?v=1797895523"></script><script src="bildirim.js?v=1797895523"></script><script src="paket.js?v=1797895523"></script><script src="lang.js?v=1797895523"></script><script src="models.js?v=1797895523"></script><script src="farm.js?v=1797895523"></script><script src="mini.js?v=1797895523"></script><script src="game.js?v=1797895523"></script>
+<script src="three.min.js?v=1798031959"></script>
+<script src="engine.js?v=1798031959"></script><script src="birds.js?v=1798031959"></script><script src="look.js?v=1798031959"></script><script src="world.js?v=1798031959"></script><script src="muzik.js?v=1798031959"></script><script src="bildirim.js?v=1798031959"></script><script src="paket.js?v=1798031959"></script><script src="lang.js?v=1798031959"></script><script src="models.js?v=1798031959"></script><script src="farm.js?v=1798031959"></script><script src="mini.js?v=1798031959"></script><script src="game.js?v=1798031959"></script>
 </body></html>
