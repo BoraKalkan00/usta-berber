@@ -6,7 +6,7 @@
 <meta name="description" content="Kuş yakala, sat, çiftliğini büyüt, 24 kuşu topla! 3D kuş çiftliği oyunu.">
 <meta property="og:title" content="Cıvıltı Konağı"><meta property="og:description" content="Kuş yakala, sat, çiftliğini büyüt! Kurulum yok, tıkla oyna."><meta property="og:image" content="https://borakalkan00.github.io/usta-berber/civilti/kapak.jpg"><meta property="og:type" content="website">
 <meta name="theme-color" content="#3a1145"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png"><link rel="manifest" href="manifest.json"><link rel="preload" as="image" href="kapak/sahne.webp">
-<link rel="stylesheet" href="style.css?v=1798052071">
+<link rel="stylesheet" href="style.css?v=1798059513">
 </head><body>
 <div id="app">
  <canvas id="gl"></canvas><canvas id="fx"></canvas>
@@ -38,7 +38,7 @@
  <div id="toast" role="status"></div>
  <div id="dik"><b>↻</b><span></span></div>
  <div id="load">
-  <div class="stage"><img src="kapak/sahne.webp" alt="" fetchpriority="high"><img class="kus" src="kapak/kus12.webp" alt="" style="left:61.23%;top:29.32%;width:38.77%;animation-duration:2.10s;animation-delay:-0.0s"><img class="kus" src="kapak/kus0.webp" alt="" style="left:0%;top:34.44%;width:24.44%;animation-duration:2.47s;animation-delay:-0.6s"><img class="kus" src="kapak/kus6.webp" alt="" style="left:20.19%;top:29.57%;width:30.25%;animation-duration:2.84s;animation-delay:-1.2s"><img class="kus" src="kapak/kus4.webp" alt="" style="left:47.1%;top:31.05%;width:19.14%;animation-duration:3.21s;animation-delay:-1.8s"><img class="kus" src="kapak/kus1.webp" alt="" style="left:53.09%;top:42.31%;width:33.27%;animation-duration:3.58s;animation-delay:-2.4s"></div>
+  <div class="stage"><img src="kapak/sahne.webp" alt="" fetchpriority="high"><i class="kus k1"></i><i class="kus k2"></i><i class="kus k3"></i><i class="kus k4"></i></div>
   <div class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="logo"><img id="lgo" alt="Cıvıltı Konağı"><span></span></div>
   <div class="foot"><p id="ltip"></p><div class="lb"><b></b><em>0%</em></div></div>
@@ -48,7 +48,9 @@
  l=l||((navigator.language||'tr').startsWith('tr')||/Istanbul|Nicosia|Famagusta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'tr':'en');document.querySelector('#dik span').textContent=l=='en'?'Please turn your phone upright':'Telefonunu dik tut';document.getElementById('lgo').src='kapak/logo-'+l+'.webp';
  const T={tr:['Efsane kuş çok nadirdir. Görürsen hemen yakala!','Kuşuna dokun, sevilince çok mutlu olur.','Her yeni kuş koleksiyon ağacına konar ve kazancını artırır.','Hediye balonunu kaçırma, üstüne dokun!','Taşıyıcı alırsan kafesleri senin yerine taşır.','Hiç durmadan 10 kuş yakala, seri ödülü kazan!','Kara Kont kasaya konarsa koş, onu kovala!','Yağmur yağınca bitkiler daha hızlı büyür.'],en:['Legendary birds are very rare. Catch it when you see it!','Tap your bird, it loves being petted.','Every new bird sits on your collection tree and raises your income.','Tap the gift balloon before it flies away!','Hire a carrier to move the cages for you.','Catch 10 birds without stopping to win a combo bonus!','If Count Crow lands on your cash, run and chase him!','Crops grow faster when it rains.']}[l],e=document.getElementById('ltip');let i=Math.floor(Math.random()*8);const f=()=>{e.textContent=T[i++%8]};f();const k=setInterval(()=>e.isConnected?f():clearInterval(k),2600);window.__t0=performance.now()}</script>
 </div>
-<script src="three.min.js?v=1798052071"></script>
-<script src="engine.js?v=1798052071"></script><script src="birds.js?v=1798052071"></script><script src="look.js?v=1798052071"></script><script src="world.js?v=1798052071"></script><script src="muzik.js?v=1798052071"></script><script src="bildirim.js?v=1798052071"></script><script src="paket.js?v=1798052071"></script><script src="lang.js?v=1798052071"></script><script src="models.js?v=1798052071"></script><script src="farm.js?v=1798052071"></script><script src="mini.js?v=1798052071"></script><script src="game.js?v=1798052071"></script>
+<script src="three.min.js?v=1798059513"></script>
+<script src="engine.js?v=1798059513"></script><script src="birds.js?v=1798059513"></script><script src="look.js?v=1798059513"></script><script src="world.js?v=1798059513"></script><script src="muzik.js?v=1798059513"></script><script src="bildirim.js?v=1798059513"></script><script src="paket.js?v=1798059513"></script><script src="lang.js?v=1798059513"></script><script src="models.js?v=1798059513"></script>
+<script src="sanat.js?v=1798059513"></script>
+<script src="canli.js?v=1798059513"></script><script src="farm.js?v=1798059513"></script><script src="mini.js?v=1798059513"></script><script src="game.js?v=1798059513"></script>
 <script>if('serviceWorker'in navigator&&!window.Capacitor&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
