@@ -17,7 +17,7 @@ function skyTex(o){return tex(1024,1024,(x,W)=>{let g=x.createLinearGradient(0,0
   for(let k=0;k<26+i*8;k++){const X=ra(0,W),s=ra(14,30)*(1+i*.4),Y=f(X);x.fillStyle=i==2?o.hill[2]:o.hill[i+1];if(k%3){x.beginPath();x.moveTo(X-s*.42,Y+8);x.lineTo(X,Y-s*1.7);x.lineTo(X+s*.42,Y+8);x.fill();if(o.snow){x.fillStyle='#fff';x.beginPath();x.moveTo(X-s*.16,Y-s);x.lineTo(X,Y-s*1.7);x.lineTo(X+s*.16,Y-s);x.fill()}}else{x.beginPath();x.arc(X,Y-s*.5,s*.62,0,7);x.fill()}}})})}
 class World{constructor(scene){const o=this;o.scene=scene;o.g=new T.Group;scene.add(o.g);o.tick=[];
   o.hemi=new T.HemisphereLight('#fff','#888',.6);o.sun=new T.DirectionalLight('#fff',1);o.sun.position.set(3.4,8.6,7.5);o.sun.target.position.set(0,2,-.6);o.sun.castShadow=true;o.sun.shadow.mapSize.set(2048,2048);Object.assign(o.sun.shadow.camera,{left:-5.4,right:5.4,top:6.4,bottom:-5,near:1,far:24});o.sun.shadow.bias=-.0006;o.sun.shadow.normalBias=.03;o.sun.shadow.radius=5;scene.add(o.hemi,o.sun,o.sun.target)}
- set(i){const o=this,R=ROOMS[i],g=o.g;while(g.children.length){const c=g.children.pop();c.traverse(q=>{q.geometry?.dispose()})}o.tick=[];o.R=R;
+ set(i){const o=this,R=ROOMS[i],g=o.g;while(g.children.length){const c=g.children.pop();c.traverse(q=>{q.geometry?.dispose();for(const m of[].concat(q.material||[]))if(m.map){m.map.dispose();m.dispose()}})}o.tick=[];o.R=R;
   o.hemi.color.set(R.hemi[0]);o.hemi.groundColor.set(R.hemi[1]);o.hemi.intensity=R.hi*.86;o.sun.color.set(R.light);o.sun.intensity=R.li*.8;
   const sky=new T.Mesh(new T.PlaneGeometry(34,34),new T.MeshBasicMaterial({map:skyTex(R)}));sky.position.set(-3,5.6,-15);g.add(sky);
   // zemin

@@ -1,5 +1,68 @@
 // ---- İngilizce çeviri: toEN(türkçe) ----
 const EN_D=`
+Para mıknatısı|Cash magnet
+Geniş ağ|Wider net
+Gübre|Fertiliser
+Rüzgâr botları|Wind boots
+İşçi botları|Worker boots
+Bahşiş kutusu|Tip jar
+Kuşun artık yakındaki paraları sana getirir!|Your bird now brings you nearby cash!
+Ağın genişledi, kuşlar daha kolay yakalanır!|Your net is wider, birds are easier to catch!
+Bitkiler artık daha hızlı büyüyor!|Crops grow faster now!
+İşçilerin artık daha hızlı yürüyor!|Your workers walk faster now!
+Müşteriler bazen bahşiş bırakacak!|Customers will sometimes leave a tip!
+2 KAT|2x
+SERİ!|COMBO!
+Ellerin doldu! Kesik çizgili alana bırak.|Your hands are full! Drop them on the dashed area.
+Ellerin doldu! SAT karosuna götür.|Your hands are full! Take them to the SELL tile.
+Kasa dolunca kasiyer durur. Parayı topla!|The cashier stops when the register is full. Collect the cash!
+Yağmur! Bitkiler hızla büyüyor!|Rain! The crops are growing fast!
+Kara Kont kasaya geliyor! Koş, kovala!|Count Crow is after your cash! Run and chase him!
+Kara Kont'u kaçırdın! Para geri geldi.|You chased Count Crow away! The cash is back.
+Kuşların yardım etti: +|Your birds helped: +
+Sonraki bölüm|Next level
+60 bölüm geç|Win 60 levels
+60 bölüm yıldızı topla|Collect 60 level stars
+30 yakalama serisi yap|Make a 30 catch combo
+Kara Kont'u 5 kez kovala|Chase Count Crow away 5 times
+Çırak|Apprentice
+Kuşçu|Bird keeper
+Çiftçi|Farmer
+Kaşif|Explorer
+Kaptan|Captain
+Efsane çiftçi|Legendary farmer
+Elmasın yetmiyor|Not enough gems
+Görevlere bak|See tasks
+Bu kostüm senin olsun mu?|Do you want this outfit?
+Bu çerçeve senin olsun mu?|Do you want this frame?
+Fırsatlar|Deals
+Üç görevi de bitir|Finish all three tasks
+Haftanın hedefi: ürün sat|Weekly goal: sell goods
+Kuşunun adı|Your bird's name
+Bölüm yıldızı|Level stars
+En uzun yakalama serisi|Longest catch combo
+Kovulan Kara Kont|Count Crow chased away
+Son dakikada kazanç|Earned in the last minute
+Oynanan dakika|Minutes played
+Yeni adımı çok sevdim!|I love my new name!
+Canları doldur, oyna · 8 elmas|Refill and play · 8 gems
+Özledim seni! Hoş geldin!|I missed you! Welcome back!
+Görüntü yenilenmeli|The picture needs a refresh
+Telefonun oyunun görüntüsünü kapattı. İlerlemen kayıtlı.|Your phone closed the game's graphics. Your progress is saved.
+Devam et|Continue
+Eşleştirme ipuçları|Match tips
+Arkadaşına gönder|Send to a friend
+Ana ekrana ekle|Add to home screen
+Gizlilik|Privacy
+Kuş çiftliği oyunumu dene! Kendi kuşunu yumurtadan çıkar.|Try my bird farm game! Hatch your own bird.
+Oyunun linki kopyalandı|Game link copied
+Oyun senden e-posta, telefon ya da konum istemez. Adın ve ilerlemen sadece bu cihazda saklanır, bize gönderilmez. Bu sürümde reklam, ödeme ve takip kodu yok. Ayarlar içindeki Baştan başla düğmesi ilerlemeni bu cihazdan siler.|The game does not ask for your email, phone or location. Your name and progress are stored only on this device and are not sent to us. This version has no ads, payments or tracking code. The Start over button in Settings deletes your progress from this device.
+Dört parçayı yan yana getir: rüzgâr bütün sırayı siler.|Match four in a line: the wind clears the whole row.
+L ya da T şekli yap: yumurta çevresini patlatır.|Make an L or T shape: the egg blasts everything around it.
+Beşini yan yana getir: gökkuşağı bir rengin hepsini toplar.|Match five in a line: the rainbow collects a whole colour.
+İki özel parçayı birbiriyle değiştir, etkileri birleşir.|Swap two special pieces to combine their effects.
+Ne kadar çok hamle artırırsan o kadar çok yıldız alırsın.|The more moves you save, the more stars you get.
+Yenebileceklerin yeşil halkayla gösterilecek.|Birds you can beat will have a green ring.
 Çiftlik molada|The farm is resting
 Devam etmek için dokun|Tap to continue
 KASA DOLU|CASH FULL
@@ -522,14 +585,14 @@ Ay ışığı ve ateş böcekleri|Moonlight and fireflies
 Pim Çek|Pull the Pin
 Güçlü Kuş|Mighty Bird
 Bugünlük bu kadar|That's all for today`,
-EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Günlük hediyen hazır olunca ve canların dolunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready and when your lives are full. Twice a day at most, never at night.'],[/^Yarım kalan ödülün eklendi: (.+)$/,'Your unclaimed reward was added: $1'],[/^Geçen sezondan kalan ödülün: (.+)$/,'Left over from last season: $1'],[/^İlerlemen bu cihazda saklanır\. Sürüm (.+)$/,'Your progress is stored on this device. Version $1'],[/^([\d.,]+(?:B|M|Mr)?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
+EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^Ürün değeri arttı! Yeni fiyat: (.+)$/,'Value went up! New price: $1'],[/^Kont (.+) kaptı! Bir dahakine yetiş\.$/,'The Count grabbed $1! Be quicker next time.'],[/^Kamera: (.+)$/,(m,a)=>'Camera: '+({Normal:'Normal',Uzak:'Far','Yakın':'Close'})[a]],[/^(\d+) elmas daha gerekli\. .*$/,'You need $1 more gems. Do tasks, win levels, catch a legendary bird or visit the shop.'],[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Günlük hediyen hazır olunca ve canların dolunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready and when your lives are full. Twice a day at most, never at night.'],[/^Yarım kalan ödülün eklendi: (.+)$/,'Your unclaimed reward was added: $1'],[/^Geçen sezondan kalan ödülün: (.+)$/,'Left over from last season: $1'],[/^İlerlemen bu cihazda saklanır\. Sürüm (.+)$/,'Your progress is stored on this device. Version $1'],[/^([\d.,]+(?:B|M|Mr)?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
 [/^Seviye (\d+)$/,'Level $1'],[/^Bölüm (\d+)$/,'Level $1'],[/^Seri (\d+)$/,'Streak $1'],[/^(\d+)\. oyun$/,'Game $1'],[/^(\d+)\. (Pim Çek|Güçlü Kuş)$/,(m,a,b)=>a+'. '+toEN(b)],
 [/^(\d+) yıldız · (.+)$/,'$1 stars · $2'],[/^Memnun oldum (.+?)! Şu eski Cıvıltı Konağı.*$/,"Nice to meet you, $1! That old Chirpville Manor has been empty for years. And its garden is full of budgies."],[/^(.+)! Ne güzel isim\. Bak, omzuna kondu bile\.$/,'$1! What a lovely name. Look, it already sits with you.'],
 [/^Artık (\d+) tane taşıyabilirsin!$/,'You can carry $1 now!'],[/^Biraz daha sat, (.+) eksik$/,'Sell a bit more, you need $1'],[/^Biraz daha tüy gerek: (.+) eksik\. Bölüm oyna, kazan!$/,'You need $1 more. Play a level to earn it!'],[/^Hoş geldin (.+)!$/,'Welcome back, $1!'],
 [/^(\d+) dakika sonra bir can gelir.*$/,'A new life arrives in $1 min. Grow your farm in the meantime.'],[/^Çiftlik seviyesi (\d+)$/,'Farm level $1'],[/^(\d+) elmas$/,'$1 gems'],[/^([\d.,]+) tüy$/,'$1 cash'],[/^(\d\/\d) canın var$/,'You have $1 lives'],[/^Resim (\d+)$/,'Avatar $1'],
 [/^Bölüm (\d+) tamam!$/,'Level $1 complete!'],[/^(\d+) hamle artırdın\. (?:Seri: (\d)( \(en yüksek\))?)?$/,(m,a,b,c)=>a+' moves left over.'+(b?' Streak: '+b+(c?' (max)':''):'')],[/^Seri: (\d)( \(en yüksek\))?$/,(m,b,c)=>'Streak: '+b+(c?' (max)':'')],[/^Dükkâna yeni kuş geldi:$/,'New bird in the shop:'],[/^\+1 elmas ve çiftlikte.*$/,'+1 gem and 2 minutes of 2x earnings on the farm!'],
 [/^5 hamle ekleyip devam edebilirsin\. Çıkarsan bir can gider, (\d) canın var\.$/,'Add 5 moves and keep going. Quitting costs a life, you have $1.'],[/^Seri ödülü: (\d) özel parça hazır$/,'Streak reward: $1 special pieces ready'],[/^Albüme yeni kuş: (.+) · \+1 elmas$/,'New in your album: $1 · +1 gem'],[/^(.+) (\d) yıldız oldu!$/,'$1 has $2 stars!'],
-[/^(\d+) puan$/,'$1 points'],[/^Ürün sat, bölüm geç, görev yap; yol puanı kazan\. Sezonun bitmesine (\d+) gün var\.$/,'Sell goods, win levels and do tasks to earn road points. The season ends in $1 days.'],[/^Ödülünü al: (\d+)$/,'Claim your reward: $1'],[/^(\d+)\. bölüme ulaş$/,'Reach level $1'],[/^(\d+) eşyan olsun$/,'Own $1 decor items'],[/^(\d+) kuşun olsun$/,'Have $1 birds'],
+[/^(\d+) puan$/,'$1 points'],[/^Ürün sat, bölüm geç, görev yap; yol puanı kazan\. Sezonun bitmesine (\d+) gün var\.$/,'Sell goods, win levels and do tasks to earn road points. The season ends in $1 days.'],[/^Ödülünü al: ([\d.,]+)$/,'Claim your reward: $1'],[/^(\d+)\. bölüme ulaş$/,'Reach level $1'],[/^(\d+) eşyan olsun$/,'Own $1 decor items'],[/^(\d+) kuşun olsun$/,'Have $1 birds'],
 [/^(.+) ?× (\d+)$/,(m,a,b)=>toEN(a.trim())+' × '+b],[/^Bölüm (\d+) ile gelir$/,'Unlocks at level $1'],[/^\+(\d+) huzur$/,'+$1 comfort'],[/^(\d+)\. yıldız!$/,'Star $1!'],[/^Konağın güzelleşti\. Artık her bölümden$/,'Your mansion is prettier. Every level now pays'],[/^%(\d+)$/,'$1%'],[/^fazla tüy kazanırsın\.$/,'more cash.'],[/^(\d+)\. gün hediyesi$/,'Day $1 gift'],
 [/^Merhaba! Ben (.+)!$/,(m,a)=>"Hi! I'm "+toEN(a)+'!'],[/^(.+) mi\? Bayıldım!$/,(m,a)=>toEN(a)+'? I love it!'],[/^(.+)! \+(\d+)$/,'$1! +$2']];
 const EN_X={};function toEN(t){if(typeof t!='string')return t;const e=EN_M.get(t);if(e!=null)return e;for(const[r,f]of EN_P)if(r.test(t))return t.replace(r,f);if(/[a-zçğıöşü]{2}/i.test(t))EN_X[t]=1;return t}
