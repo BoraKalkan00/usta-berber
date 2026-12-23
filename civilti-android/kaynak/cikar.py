@@ -57,6 +57,7 @@ if __name__=='__main__':
     for h in('hasir','bere','sapka','tac','kulak','kask'):
         P=person(dict(cut='kisa',hat=h),q);nh=len(hatp(dict(hat=h),.1));module('h_'+h,P[-nh:],BN)
     P=person(dict(cut='kisa',glass=1),q);module('gozluk',P[-len(glasses(.1)):],BN);P=person(dict(cut='kisa',stache=1),q);module('biyik',P[-2:],BN)
+    from binek import deve,DB;module('binek',deve(.62),DB)
     jt={k:list(v) for k,v in J.items()}
     meta=dict(k=KEYS,m=MOD,j=dict(foreX=[.325,.655,0],arm=J['armR'],leg=J['legR'],shin=J['shinR'],hip=J['hip'],spine=J['spine'],head=J['head'],eye=HE.tolist(),eyeY=HY,hand=[.495,.478,.04]),kj=dict(eye=EC.tolist(),eyeY=EY))
     b=base64.b64encode(b''.join(BUF)).decode();open('/home/claude/sk/sanat.js','w').write('// Blender ile hazırlanan modeller (sk/cikar.py üretir)\nconst SANAT='+json.dumps(meta,separators=(',',':'))+';SANAT.d="'+b+'";\n')

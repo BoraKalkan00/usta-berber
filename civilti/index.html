@@ -6,7 +6,7 @@
 <meta name="description" content="Kuş yakala, sat, çiftliğini büyüt, 24 kuşu topla! 3D kuş çiftliği oyunu.">
 <meta property="og:title" content="Cıvıltı Konağı"><meta property="og:description" content="Kuş yakala, sat, çiftliğini büyüt! Kurulum yok, tıkla oyna."><meta property="og:image" content="https://borakalkan00.github.io/usta-berber/civilti/kapak.jpg"><meta property="og:type" content="website">
 <meta name="theme-color" content="#3a1145"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png"><link rel="manifest" href="manifest.json"><link rel="preload" as="image" href="kapak/sahne.webp">
-<link rel="stylesheet" href="style.css?v=1798059513">
+<link rel="stylesheet" href="style.css?v=1798063411">
 </head><body>
 <div id="app">
  <canvas id="gl"></canvas><canvas id="fx"></canvas>
@@ -23,6 +23,7 @@
   <div class="row"><button id="fAv" aria-label="Profil"><canvas></canvas><b id="fLv">1</b></button><button class="pill grow2" id="fF"><canvas class="ic" data-i="cash"></canvas><span id="ffN">0</span></button><button class="pill grow2" id="fG"><canvas class="ic" data-i="gem"></canvas><span id="fgN">0</span><em>+</em></button><button class="pill rnd" id="fSe" aria-label="Ayarlar"><i></i><i></i><i></i></button></div>
   <button id="fNx"><canvas></canvas><span><b></b><u><i></i><em></em></u></span></button>
   <div id="fBo" hidden></div>
+  <button id="fEt" hidden aria-label="Şenlik"><canvas></canvas><b></b></button>
   <button id="fSail" hidden><canvas data-i="gemi"></canvas><span>Yelken aç</span></button>
   <div style="flex:1"></div>
   <button id="fGe" hidden><span>Elmasla bitir</span><canvas data-i="gem"></canvas><b></b></button>
@@ -48,9 +49,9 @@
  l=l||((navigator.language||'tr').startsWith('tr')||/Istanbul|Nicosia|Famagusta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'tr':'en');document.querySelector('#dik span').textContent=l=='en'?'Please turn your phone upright':'Telefonunu dik tut';document.getElementById('lgo').src='kapak/logo-'+l+'.webp';
  const T={tr:['Efsane kuş çok nadirdir. Görürsen hemen yakala!','Kuşuna dokun, sevilince çok mutlu olur.','Her yeni kuş koleksiyon ağacına konar ve kazancını artırır.','Hediye balonunu kaçırma, üstüne dokun!','Taşıyıcı alırsan kafesleri senin yerine taşır.','Hiç durmadan 10 kuş yakala, seri ödülü kazan!','Kara Kont kasaya konarsa koş, onu kovala!','Yağmur yağınca bitkiler daha hızlı büyür.'],en:['Legendary birds are very rare. Catch it when you see it!','Tap your bird, it loves being petted.','Every new bird sits on your collection tree and raises your income.','Tap the gift balloon before it flies away!','Hire a carrier to move the cages for you.','Catch 10 birds without stopping to win a combo bonus!','If Count Crow lands on your cash, run and chase him!','Crops grow faster when it rains.']}[l],e=document.getElementById('ltip');let i=Math.floor(Math.random()*8);const f=()=>{e.textContent=T[i++%8]};f();const k=setInterval(()=>e.isConnected?f():clearInterval(k),2600);window.__t0=performance.now()}</script>
 </div>
-<script src="three.min.js?v=1798059513"></script>
-<script src="engine.js?v=1798059513"></script><script src="birds.js?v=1798059513"></script><script src="look.js?v=1798059513"></script><script src="world.js?v=1798059513"></script><script src="muzik.js?v=1798059513"></script><script src="bildirim.js?v=1798059513"></script><script src="paket.js?v=1798059513"></script><script src="lang.js?v=1798059513"></script><script src="models.js?v=1798059513"></script>
-<script src="sanat.js?v=1798059513"></script>
-<script src="canli.js?v=1798059513"></script><script src="farm.js?v=1798059513"></script><script src="mini.js?v=1798059513"></script><script src="game.js?v=1798059513"></script>
+<script src="three.min.js?v=1798063411"></script>
+<script src="engine.js?v=1798063411"></script><script src="birds.js?v=1798063411"></script><script src="look.js?v=1798063411"></script><script src="world.js?v=1798063411"></script><script src="muzik.js?v=1798063411"></script><script src="bildirim.js?v=1798063411"></script><script src="paket.js?v=1798063411"></script><script src="magaza.js?v=1798063411"></script><script src="lang.js?v=1798063411"></script><script src="models.js?v=1798063411"></script>
+<script src="sanat.js?v=1798063411"></script>
+<script src="canli.js?v=1798063411"></script><script src="farm.js?v=1798063411"></script><script src="mini.js?v=1798063411"></script><script src="game.js?v=1798063411"></script>
 <script>if('serviceWorker'in navigator&&!window.Capacitor&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>

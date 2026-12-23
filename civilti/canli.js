@@ -99,3 +99,14 @@ function truckGeo(c){return cevreGeo('kamyon',{c,cl:ltc(c,.42)})}
 function wheelGeo(){return cevreGeo('teker')}
 // albüm ve düğme simgesi için duran kuş
 function kusIkon(B){const b=new Bird3D(B,false);b.p.hz=.12;b.p.hx=-.06;b.p.jaw=.35;b.pose();return b.root}
+
+// ---- devekuşu: binek. 8 kemik; ph adım evresi, sp hız ----
+const DVJ={g:[0,.80,0],b:[0,.98,.34],h:[0,1.50,.60],u:[.17,.72,-.02],a:[.19,.44,-.06],t:[0,.92,-.40]};
+const DVR={dg:'#4a4458',dg2:'#7a7390',dw:'#fff6ea',dp:'#f7b7a6',dp2:'#ffd3c4',bk:'#ffb43a',bk2:'#e07b1a',wh:'#ffffff',hl:'#ffffff',pu:'#1a1016',e:'#7a4a26',ey:'#e8445a',go:'#ffc23a'};
+function devekusu(){const g=new T.Group,D=DVJ,gv=kemik(g,...D.g),by=kemik(gv,...D.b,D.g),bs=kemik(by,...D.h,D.b),u=[],a=[];for(const s of[1,-1]){const q=kemik(gv,s*D.u[0],D.u[1],D.u[2],D.g),k=kemik(q,s*(D.a[0]-D.u[0]),D.a[1]-D.u[1],D.a[2]-D.u[2]);u.push(q);a.push(k)}const ku=kemik(gv,...D.t,D.g),pal={};for(const k in DVR)pal[k]=lin(DVR[k]);pal.e2=pal.e.clone().multiplyScalar(2.2);
+ const m=new T.SkinnedMesh(kur(['binek'],pal),M.ki||(M.ki=kil({skinning:true})));m.castShadow=true;m.frustumCulled=false;g.add(m);g.updateMatrixWorld(true);m.bind(new T.Skeleton([gv,by,bs,u[0],a[0],u[1],a[1],ku]));g.scale.setScalar(1.34);
+ const P={g,m:0,lt:1,ly:0,lv:0};P.dur=(t,dt,q)=>{const sp=q.sp||0,ph=q.ph||0;P.m=damp(P.m,sp>.25?Math.min(1,.5+sp/9):0,9,dt);const m=P.m,i=1-m,s=Math.sin(ph),c2=Math.cos(2*ph);P.lt-=dt;if(P.lt<0){P.lt=1+Math.random()*2.5;P.lv=(Math.random()-.5)*1.3}P.ly=damp(P.ly,sp>.25?0:P.lv,5,dt);
+  gv.position.y=D.g[1]+m*(.045*c2+.02)+i*.008*Math.sin(t*2.1);gv.rotation.set(m*.07,0,m*.05*Math.cos(ph));by.rotation.set(m*(.20+.13*Math.cos(2*ph-.7))+i*.05*Math.sin(t*1.3),P.ly*.45,0);bs.rotation.set(-m*(.20+.15*Math.cos(2*ph-1))-i*.04*Math.sin(t*1.3),P.ly*.6,i*.08*Math.sin(t*.9));ku.rotation.set(m*.12*c2,i*.18*Math.sin(t*3.1),m*.14*s);
+  for(let j=0;j<2;j++){const d=j?-1:1;u[j].rotation.x=-d*s*.85*m-.08*m;a[j].rotation.x=m*(.12+1.25*Math.max(0,d*Math.cos(ph)))}return(gv.position.y-D.g[1])*1.34};P.dur(0,.016,{});return P}
+// binici duruşu: bacaklar iki yana açılıp eyere oturur
+const otur=(P,k,r)=>{for(let j=0;j<2;j++){const s=j?1:-1,L=P.leg[j].rotation,H=P.shin[j].rotation;L.x+=(-1.18-L.x)*k;L.z+=(s*.62-L.z)*k;H.x+=(1.05+r*.25-H.x)*k}P.hip.position.y+=(JN.hip[1]-P.hip.position.y)*k*.6};

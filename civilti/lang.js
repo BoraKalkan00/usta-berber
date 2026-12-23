@@ -1,5 +1,95 @@
 // ---- İngilizce çeviri: toEN(türkçe) ----
 const EN_D=`
+DEVEKUŞU|OSTRICH
+BİN|RIDE
+İŞÇİ OFİSİ|STAFF OFFICE
+ÜCRETSİZ|FREE
+YÜKSELT|UPGRADE
+elmas|gems
+kostümü|costume
+1 saat|1 hour
+Yeni çiftçilere özel, yalnız bir kez.|For new farmers, one time only.
+Satın al|Buy
+Tek seferlik ödeme, yenilenmez.|One-time payment, does not renew.
+18 yaşından küçüksen önce ailene sor.|If you are under 18, ask your parents first.
+Satış ve iade koşulları|Sales and refund terms
+Her gün 10|10 every day
+%20 fazla para|20% more cash
+Altın yol|Golden road
+/ ay|/ month
+Devekuşu|Ostrich
+%35 hızlı koş|Run 35% faster
+Altın biletle hemen senin olur.|Yours right away with the golden ticket.
+Ödül Yolu’nda 20 altın ödül, her ay yenisi|20 golden rewards on the Reward Road, new every month
+Her gün 10 elmas|10 gems every day
+Her gün 10 elmas daha|10 more gems every day
+Her satışta %20 fazla para|20% more cash from every sale
+Abone ol|Subscribe
+Abonelik her ay kendiliğinden yenilenir, ücreti Google Play hesabından alınır.|The subscription renews automatically every month and is charged to your Google Play account.
+İstediğin zaman Google Play’den iptal edersin; ödediğin sürenin sonuna kadar kullanırsın.|Cancel any time in Google Play; you keep it until the end of the period you paid for.
+Oynamak için abonelik gerekmez.|You don’t need it to play.
+Abonelik ve iade koşulları|Subscription and refund terms
+Aboneliği yönet|Manage subscription
+Altın biletle açılır.|Opens with the golden ticket.
+Yolda kalan puan:|Road points to go:
+altın ödülün hazır, hemen alırsın|golden rewards are ready for you now
+Google Play’in ödeme ekranı burada açılacak:|The Google Play payment screen will open here:
+Bu deneme sürümünde ödeme alınmıyor.|This test version does not take payments.
+1 gün ücretsiz dene|Try free for 1 day
+Geri dön|Go back
+Bugünkü 10 elmasın|Your 10 gems for today
+elmas eksik|more gems needed
+Oynayarak elmas kazan|Earn gems by playing
+Tarlada herkesten hızlı ol!|Be the fastest on the farm!
+Hep %35 daha hızlı koşarsın|Always run 35% faster
+Yükün sırtında seninle gelir|It carries your load too
+Bütün adalarda senindir|Yours on every island
+3 dakika ücretsiz bin|Ride free for 3 minutes
+180 elmasla al|Get it for 180 gems
+İşçi ofisi|Staff office
+İlk yükseltmen ücretsiz, birini seç!|Your first upgrade is free, pick one!
+İşçilerini güçlendir, işler hızlansın.|Train your workers and speed things up.
+Hızlı ayaklar|Quick feet
+İşçiler %8 daha hızlı|Workers move 8% faster
+Güçlü kollar|Strong arms
+İşçiler 1 fazla taşır|Workers carry 1 more
+Güler yüz|Big smiles
+Satışlar %4 fazla kazandırır|Sales pay 4% more
+Kış Şenliği|Winter Fest
+Sevgi Şenliği|Love Fest
+Bahar Şenliği|Spring Fest
+Yaz Şenliği|Summer Fest
+Hasat Şenliği|Harvest Fest
+Çiftlikte parlayan eşyaları topla, ödülleri kazan.|Pick up the shiny items around your farm to win rewards.
+Deneme biletin açık|Your trial ticket is active
+Aboneliğin açık|Your subscription is active
+Ödül Yolu’na git|Go to the Reward Road
+Yönet ya da iptal et|Manage or cancel
+İptal edince ödediğin sürenin sonuna kadar açık kalır.|If you cancel, it stays open until the end of the period you paid for.
+Altın bilet aboneliği|Golden ticket subscription
+Gizlilik ve koşullar|Privacy and terms
+Satın aldıklarımı geri yükle|Restore purchases
+Satın aldıkların geri yüklendi|Your purchases are restored
+Google Play’e bağlanılamadı, internetini kontrol et|Could not reach Google Play, check your connection
+Devekuşu artık senin!|The ostrich is yours!
+Devekuşundan indin|You got off the ostrich
+Haydi, dört nala!|Giddy up!
+3 dakika senin, haydi koş!|It’s yours for 3 minutes, run!
+Bir gün boyunca binebilirsin!|You can ride it for one day!
+Devekuşu bahçesine döndü|The ostrich went back to its yard
+Hep senin olsun mu?|Keep it forever?
+senin oldu!|is yours!
+puan daha topla, bu ödül senin|more points and this reward is yours
+para daha gerekli|more cash needed
+Bu kostüm sende vardı, yerine 20 elmas geldi|You already had this costume, so you got 20 gems
+Kumbara 60 elmasta açılır, oynadıkça dolar|It opens at 60 gems and fills up as you play
+Bahçeye devekuşu geldi! Yanındaki karoda dur, bugün ücretsiz bin.|An ostrich is in the yard! Stand on its tile and ride it free today.
+İşçi ofisi açıldı! İlk yükseltmen ücretsiz.|The staff office is open! Your first upgrade is free.
+Önerilen|Recommended
+En uygun elmas|Best gem price
+Bu paket şu an satışta değil|This pack is not on sale right now
+Ödemen bekliyor. Onaylanınca paketin kendiliğinden gelir.|Your payment is pending. Your pack arrives by itself once it is approved.
+Ödeme tamamlanmadı. Senden para alınmadıysa tekrar deneyebilirsin.|The payment did not go through. If you were not charged, you can try again.
 Koleksiyon|Collection
 Ödüller|Rewards
 KOLEKSİYON|COLLECTION
@@ -675,7 +765,7 @@ Ay ışığı ve ateş böcekleri|Moonlight and fireflies
 Pim Çek|Pull the Pin
 Güçlü Kuş|Mighty Bird
 Bugünlük bu kadar|That's all for today`,
-EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^Biraz daha para gerek: (.+) eksik$/,'You need $1 more cash'],[/^Yeni kuş: (.+)!$/,'New bird: $1!'],[/^\+(\d+) elmas, çiftlik kazancı \+%2$/,'+$1 gems, farm income +2%'],[/^Her yeni kuş kazancını %2, tamamlanan her ada %10 artırır\. Şu an: \+%(\d+)$/,'Every new bird adds 2% to your income, every finished island adds 10%. Right now: +$1%'],[/^Oyna, (.+) kazan$/,'Play and win $1'],[/^(\d+)\. gün: (.+?)( elmas| para)?$/,(m,a,b,c)=>'Day '+a+': '+toEN(b)+(c==' elmas'?' gems':c?' cash':'')],[/^Ürün sat, görev yap, puan kazan\. Sezonun bitmesine (\d+) gün var\.$/,'Sell goods and do tasks to earn points. The season ends in $1 days.'],[/^([\d.,]+(?:B|M|Mr)?) para$/,'$1 cash'],[/^(\d+) hamle artırdın\.$/,'$1 moves left over.'],[/^Her yıldız çiftlik kazancını %5 artırır(.*)$/,'Every star adds 5% to farm income$1'],[/^Kuş ve eşya aldıkça huzur artar\. Her yıldız çiftlik kazancını %5 artırır$/,'Birds and decor add comfort. Every star adds 5% to farm income'],[/^Günlük hediyen hazır olunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready. Twice a day at most, never at night.'],[/^(\d+) elmas daha gerekli\. Ödüllerini.*$/,'You need $1 more gems. Claim your rewards, catch a new bird or visit the shop.'],[/^\+5 elmas$/,'+5 gems'],[/^Yeni görevlere (.+) kaldı$/,'New tasks in $1'],[/^(\d+) dakika kaldı$/,'$1 min left'],[/^Yeni unvanın: (.+)$/,'Your new title: $1'],[/^([\d.,]+) kez yakaladın$/,'Caught $1 times'],[/^\+2 elmas · (.+) tüy$/,'+2 gems · $1 cash'],[/^Ürün değeri arttı! Yeni fiyat: (.+)$/,'Value went up! New price: $1'],[/^Kont (.+) kaptı! Bir dahakine yetiş\.$/,'The Count grabbed $1! Be quicker next time.'],[/^Kamera: (.+)$/,(m,a)=>'Camera: '+({Normal:'Normal',Uzak:'Far','Yakın':'Close'})[a]],[/^(\d+) elmas daha gerekli\. .*$/,'You need $1 more gems. Do tasks, win levels, catch a legendary bird or visit the shop.'],[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Günlük hediyen hazır olunca ve canların dolunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready and when your lives are full. Twice a day at most, never at night.'],[/^Yarım kalan ödülün eklendi: (.+)$/,'Your unclaimed reward was added: $1'],[/^Geçen sezondan kalan ödülün: (.+)$/,'Left over from last season: $1'],[/^İlerlemen bu cihazda saklanır\. Sürüm (.+)$/,'Your progress is stored on this device. Version $1'],[/^([\d.,]+(?:B|M|Mr)?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
+EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^\+%(\d+)$/,'+$1%'],[/^Altın bilet · (\S+)$/,'Golden ticket · $1'],[/^Altın bileti aç · (.+) \/ ay$/,'Get the golden ticket · $1 / month'],[/^(\d+) gün kaldı\.$/,'$1 days left.'],[/^Biraz daha para gerek: (.+) eksik$/,'You need $1 more cash'],[/^Yeni kuş: (.+)!$/,'New bird: $1!'],[/^\+(\d+) elmas, çiftlik kazancı \+%2$/,'+$1 gems, farm income +2%'],[/^Her yeni kuş kazancını %2, tamamlanan her ada %10 artırır\. Şu an: \+%(\d+)$/,'Every new bird adds 2% to your income, every finished island adds 10%. Right now: +$1%'],[/^Oyna, (.+) kazan$/,'Play and win $1'],[/^(\d+)\. gün: (.+?)( elmas| para)?$/,(m,a,b,c)=>'Day '+a+': '+toEN(b)+(c==' elmas'?' gems':c?' cash':'')],[/^Ürün sat, görev yap, puan kazan\. Sezonun bitmesine (\d+) gün var\.$/,'Sell goods and do tasks to earn points. The season ends in $1 days.'],[/^([\d.,]+(?:B|M|Mr)?) para$/,'$1 cash'],[/^(\d+) hamle artırdın\.$/,'$1 moves left over.'],[/^Her yıldız çiftlik kazancını %5 artırır(.*)$/,'Every star adds 5% to farm income$1'],[/^Kuş ve eşya aldıkça huzur artar\. Her yıldız çiftlik kazancını %5 artırır$/,'Birds and decor add comfort. Every star adds 5% to farm income'],[/^Günlük hediyen hazır olunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready. Twice a day at most, never at night.'],[/^(\d+) elmas daha gerekli\. Ödüllerini.*$/,'You need $1 more gems. Claim your rewards, catch a new bird or visit the shop.'],[/^\+5 elmas$/,'+5 gems'],[/^Yeni görevlere (.+) kaldı$/,'New tasks in $1'],[/^(\d+) dakika kaldı$/,'$1 min left'],[/^Yeni unvanın: (.+)$/,'Your new title: $1'],[/^([\d.,]+) kez yakaladın$/,'Caught $1 times'],[/^\+2 elmas · (.+) tüy$/,'+2 gems · $1 cash'],[/^Ürün değeri arttı! Yeni fiyat: (.+)$/,'Value went up! New price: $1'],[/^Kont (.+) kaptı! Bir dahakine yetiş\.$/,'The Count grabbed $1! Be quicker next time.'],[/^Kamera: (.+)$/,(m,a)=>'Camera: '+({Normal:'Normal',Uzak:'Far','Yakın':'Close'})[a]],[/^(\d+) elmas daha gerekli\. .*$/,'You need $1 more gems. Do tasks, win levels, catch a legendary bird or visit the shop.'],[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Günlük hediyen hazır olunca ve canların dolunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready and when your lives are full. Twice a day at most, never at night.'],[/^Yarım kalan ödülün eklendi: (.+)$/,'Your unclaimed reward was added: $1'],[/^Geçen sezondan kalan ödülün: (.+)$/,'Left over from last season: $1'],[/^İlerlemen bu cihazda saklanır\. Sürüm (.+)$/,'Your progress is stored on this device. Version $1'],[/^([\d.,]+(?:B|M|Mr)?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
 [/^Seviye (\d+)$/,'Level $1'],[/^Bölüm (\d+)$/,'Level $1'],[/^Seri (\d+)$/,'Streak $1'],[/^(\d+)\. oyun$/,'Game $1'],[/^(\d+)\. (Pim Çek|Güçlü Kuş)$/,(m,a,b)=>a+'. '+toEN(b)],
 [/^(\d+) yıldız · (.+)$/,'$1 stars · $2'],[/^Memnun oldum (.+?)! Şu eski Cıvıltı Konağı.*$/,"Nice to meet you, $1! That old Chirpville Manor has been empty for years. And its garden is full of budgies."],[/^(.+)! Ne güzel isim\. Bak, omzuna kondu bile\.$/,'$1! What a lovely name. Look, it already sits with you.'],
 [/^Artık (\d+) tane taşıyabilirsin!$/,'You can carry $1 now!'],[/^Biraz daha sat, (.+) eksik$/,'Sell a bit more, you need $1'],[/^Biraz daha tüy gerek: (.+) eksik\. Bölüm oyna, kazan!$/,'You need $1 more. Play a level to earn it!'],[/^Hoş geldin (.+)!$/,'Welcome back, $1!'],
