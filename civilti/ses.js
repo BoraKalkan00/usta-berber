@@ -1,0 +1,24 @@
+// ---- Ses: gerçek kayıtlar ve gerçek çalgılarla çalınmış müzik. ses('ad') çalar; numaralı kayıtlardan her seferinde başkasını seçer ----
+const SES=(()=>{let ac,cik,efk,muz,basla=0,acik=1,mus=1;const B={},GR={},son={},sonN={};let yuk=null;
+ const kur=()=>{if(ac)return ac;ac=new(window.AudioContext||webkitAudioContext);cik=ac.createDynamicsCompressor();cik.threshold.value=-14;cik.ratio.value=5;cik.attack.value=.004;cik.release.value=.18;cik.connect(ac.destination);efk=ac.createGain();efk.connect(cik);muz=ac.createGain();muz.connect(cik);return ac};
+ const ctx=()=>{kur();if(ac.state!='running')ac.resume().catch(()=>{});return ac};
+ // ses dosyası oyun açıldıktan sonra iner, açılışı yavaşlatmaz
+ const yukle=()=>yuk||(yuk=new Promise(r=>{const s=document.createElement('script');s.src='sesler.js'+(document.querySelector('script[src^="ses.js"]')?.src.match(/\?.*/)?.[0]||'');s.onload=async()=>{try{const D=SESD;for(const k in D){const m=/^([a-zçğıöşü]+?)(\d+)$/.exec(k);if(m)(GR[m[1]]??=[]).push(k)}
+   for(const k in D){const b=atob(D[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);try{const q=await new Promise((o,h)=>{const p=kur().decodeAudioData(a.buffer,o,h);p?.catch?.(h)}),d=q.getChannelData(0);let i=0;if(k[0]!='_')while(i<d.length&&Math.abs(d[i])<.004)i++;B[k]={q,o:Math.max(0,i/q.sampleRate-.002)}}catch{}D[k]=0}}catch{}r();zemin()};s.onerror=()=>r();document.head.append(s)}));
+ let kanal=0;function ses(n,{v=1,r=1,t=0,j=.035,ara=45}={}){if(!acik||!basla||!ac||document.hidden)return;let k=n;const g=GR[n];if(g){do k=g[Math.random()*g.length|0];while(g.length>1&&k==sonN[n]);sonN[n]=k}const b=B[k];if(!b||kanal>18)return;const now=performance.now()+t*1000;if(now-(son[n]||-1e9)<ara)return;son[n]=now;
+  try{const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b.q;s.playbackRate.value=r*(1+(Math.random()*2-1)*j);a.gain.value=v*(.9+Math.random()*.2);s.connect(a).connect(efk);kanal++;s.onended=()=>{kanal--;s.disconnect();a.disconnect()};s.start(ac.currentTime+t,b.o)}catch{}
+  if(KIS[n]&&mus&&ac.currentTime+t>=0){const T=ac.currentTime+t,m=muz.gain;try{m.cancelScheduledValues(T);m.setTargetAtTime(MV*.38,T,.05);m.setTargetAtTime(MV,T+KIS[n],.5)}catch{}}}
+ // bu sesler çalarken müzik biraz kısılır
+ const KIS={odul2:1,odul3:2,kur:1.2,kayip:1.2,kont:1.2,acil:1.1},MV=.5;
+ // ---- arka plan: hafif gerçek kuş sesleri ve yağmur ----
+ const Z={};function dongu(k){const b=B[k];if(!b||Z[k])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b.q;s.loop=true;s.loopStart=.03;s.loopEnd=b.q.duration-.05;g.gain.value=0;s.connect(g).connect(efk);s.start();Z[k]=g}
+ let zk=0,zy=0;const zemin=()=>{if(!ac||!basla)return;const h=document.hidden||!acik;for(const[k,v]of[['_kuslar',zk*.55],['_yagmur',zy*.5]]){if(v&&!h)dongu(k);Z[k]?.gain.setTargetAtTime(h?0:v,ac.currentTime,.6)}};
+ // ---- müzik: parçalar baştan sona çalar, arada kısa sessizlik olur, sonra sıradaki gelir ----
+ const LIS={ciftlik:['islik','umut','pembe'],kar:['kar','ukulele','islik'],palmiye:['sahil','bossa','pembe'],konak:['nehir','ukulele'],bonus:['muzip']};
+ const E={},SIRA={},KAL={};let yer='',el=null,bek=0,web=1;
+ const al=k=>{if(E[k])return E[k];const a=new Audio('muzik/'+k+'.mp3');a.preload='auto';const g=kur().createGain();g.gain.value=0;try{ac.createMediaElementSource(a).connect(g).connect(muz)}catch{web=0}a.onended=()=>{if(el==E[k]){el=null;bek=setTimeout(cal,2200)}};a.onerror=()=>{if(el==E[k]){el=null;a.bad=1;bek=setTimeout(cal,1500)}};return E[k]={a,g,k}};
+ function cal(){clearTimeout(bek);if(!mus||!basla||document.hidden||!yer||el)return;const L=LIS[yer].filter(k=>!E[k]?.a.bad);if(!L.length)return;const kl=KAL[yer];KAL[yer]=0;let e;if(kl&&L.includes(kl)&&!E[kl].a.ended)e=E[kl];else{SIRA[yer]=((SIRA[yer]??-1)+1)%L.length;e=al(L[SIRA[yer]])}el=e;try{if(e.a.ended)e.a.currentTime=0;e.g.gain.cancelScheduledValues(ac.currentTime);e.g.gain.setTargetAtTime(1,ac.currentTime,.5);muz.gain.value=MV;if(!web)e.a.volume=MV;e.a.play().catch(()=>{if(el==e){el=null;KAL[yer]=e.k}})}catch{}}
+ function dur(e,s=.35){if(!e)return;try{e.g.gain.cancelScheduledValues(ac.currentTime);e.g.gain.setTargetAtTime(0,ac.currentTime,s)}catch{}setTimeout(()=>{if(el!=e)e.a.pause()},web?s*3500:0)}
+ function git(y){if(y==yer)return;const o=el;if(o)KAL[yer]=o.k;yer=y;if(o&&LIS[y].includes(o.k)){SIRA[y]=LIS[y].indexOf(o.k);return}el=null;clearTimeout(bek);dur(o);bek=setTimeout(cal,o?900:0)}
+ const ayar=(s,m)=>{acik=s;mus=m;if(!basla)return;zemin();if(!m||document.hidden){const o=el;el=null;clearTimeout(bek);if(o){KAL[yer]=o.k;dur(o,.12)}}else cal()};
+ return{ses,ctx,yukle,git,ayar,zemin(k,y){if(k===zk&&y===zy)return;zk=k;zy=y;zemin()},ilk(){if(basla)return;basla=1;ctx();yukle();cal()},get ac(){return ac},get cik(){return cik},get el(){return el},B,get yer(){return yer}}})(),ses=SES.ses;

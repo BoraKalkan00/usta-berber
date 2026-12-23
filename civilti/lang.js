@@ -1,5 +1,6 @@
 // ---- İngilizce çeviri: toEN(türkçe) ----
 const EN_D=`
+Müzikler FreePD arşivinden: Rafael Krux, Bryan Teoh, Kevin MacLeod, Jason Shaw ve CinematicWaves. Sesler gerçek kayıtlardır; kuşlar ve kanatlar USC sinema okulunun arşivinden, çalgılar Versilian Studios kayıtlarından.|Music from the FreePD archive: Rafael Krux, Bryan Teoh, Kevin MacLeod, Jason Shaw and CinematicWaves. The sounds are real recordings; birds and wings come from the USC cinema school archive, instruments from Versilian Studios.
 DEVEKUŞU|OSTRICH
 BİN|RIDE
 İŞÇİ OFİSİ|STAFF OFFICE
