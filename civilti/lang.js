@@ -1,5 +1,19 @@
 // ---- İngilizce çeviri: toEN(türkçe) ----
 const EN_D=`
+Kara Kont'u kovala|Chase Count Crow away
+10 kuşluk seri yap|Make a 10 bird combo
+Deste para topla|Collect cash bundles
+saat|hours
+dakika|minutes
+Kalan|Left
+Yeni canın geldi!|You got a new life!
+Orman|Forest
+Gece|Night
+Yakut|Ruby
+Harika!|Great!
+Albüme dön|Back to album
+Hiç durmadan 10 kuş yakala, seri ödülü kazan!|Catch 10 birds without stopping to win a combo bonus!
+Kara Kont kasaya konarsa koş, onu kovala!|If Count Crow lands on your cash, run and chase him!
 Para mıknatısı|Cash magnet
 Geniş ağ|Wider net
 Gübre|Fertiliser
@@ -585,7 +599,7 @@ Ay ışığı ve ateş böcekleri|Moonlight and fireflies
 Pim Çek|Pull the Pin
 Güçlü Kuş|Mighty Bird
 Bugünlük bu kadar|That's all for today`,
-EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^Ürün değeri arttı! Yeni fiyat: (.+)$/,'Value went up! New price: $1'],[/^Kont (.+) kaptı! Bir dahakine yetiş\.$/,'The Count grabbed $1! Be quicker next time.'],[/^Kamera: (.+)$/,(m,a)=>'Camera: '+({Normal:'Normal',Uzak:'Far','Yakın':'Close'})[a]],[/^(\d+) elmas daha gerekli\. .*$/,'You need $1 more gems. Do tasks, win levels, catch a legendary bird or visit the shop.'],[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Günlük hediyen hazır olunca ve canların dolunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready and when your lives are full. Twice a day at most, never at night.'],[/^Yarım kalan ödülün eklendi: (.+)$/,'Your unclaimed reward was added: $1'],[/^Geçen sezondan kalan ödülün: (.+)$/,'Left over from last season: $1'],[/^İlerlemen bu cihazda saklanır\. Sürüm (.+)$/,'Your progress is stored on this device. Version $1'],[/^([\d.,]+(?:B|M|Mr)?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
+EN_M=new Map(EN_D.split('\n').map(l=>l.split('|'))),EN_P=[[/^\+5 elmas$/,'+5 gems'],[/^Yeni görevlere (.+) kaldı$/,'New tasks in $1'],[/^(\d+) dakika kaldı$/,'$1 min left'],[/^Yeni unvanın: (.+)$/,'Your new title: $1'],[/^([\d.,]+) kez yakaladın$/,'Caught $1 times'],[/^\+2 elmas · (.+) tüy$/,'+2 gems · $1 cash'],[/^Ürün değeri arttı! Yeni fiyat: (.+)$/,'Value went up! New price: $1'],[/^Kont (.+) kaptı! Bir dahakine yetiş\.$/,'The Count grabbed $1! Be quicker next time.'],[/^Kamera: (.+)$/,(m,a)=>'Camera: '+({Normal:'Normal',Uzak:'Far','Yakın':'Close'})[a]],[/^(\d+) elmas daha gerekli\. .*$/,'You need $1 more gems. Do tasks, win levels, catch a legendary bird or visit the shop.'],[/^(\d+)\. gün$/,'Day $1'],[/^2 kat (\d+) dk$/,'2x, $1 min'],[/^2 kat (\d+) sa$/,'2x, $1 h'],[/^Turbo (\d+) dk$/,'Turbo, $1 min'],[/^Turbo (\d+) sa$/,'Turbo, $1 h'],[/^(.+) kuş kazancı ×(\d+)$/,'$1 ×$2'],[/^(\S.*?) · ×(\d+)$/,(m,a,b)=>toEN(a)+' · ×'+b],[/^Günlük hediyen hazır olunca ve canların dolunca (.+) sana seslensin\. Günde en çok 2 kez, gece asla\.$/,'$1 will call you when your daily gift is ready and when your lives are full. Twice a day at most, never at night.'],[/^Yarım kalan ödülün eklendi: (.+)$/,'Your unclaimed reward was added: $1'],[/^Geçen sezondan kalan ödülün: (.+)$/,'Left over from last season: $1'],[/^İlerlemen bu cihazda saklanır\. Sürüm (.+)$/,'Your progress is stored on this device. Version $1'],[/^([\d.,]+(?:B|M|Mr)?) tüy$/,'$1 cash'],[/^\+(\d+) elmas yolculuk hediyesi$/,'+$1 gems as a travel gift'],[/^Albümdeki her kuş çiftlik kazancını %2 artırır\. Şu an: \+%(\d+)$/,'Every bird in the album adds 2% to your farm income. Right now: +$1%'],[/^Altın bilet · (.+)$/,'Golden ticket · $1'],[/^Her yıldız bölüm kazancını %10, çiftlik kazancını %5 artırır(.*)$/,'Every star adds 10% to level rewards and 5% to farm income$1'],[/^\+5 hamle · $/,'+5 moves · '],
 [/^Seviye (\d+)$/,'Level $1'],[/^Bölüm (\d+)$/,'Level $1'],[/^Seri (\d+)$/,'Streak $1'],[/^(\d+)\. oyun$/,'Game $1'],[/^(\d+)\. (Pim Çek|Güçlü Kuş)$/,(m,a,b)=>a+'. '+toEN(b)],
 [/^(\d+) yıldız · (.+)$/,'$1 stars · $2'],[/^Memnun oldum (.+?)! Şu eski Cıvıltı Konağı.*$/,"Nice to meet you, $1! That old Chirpville Manor has been empty for years. And its garden is full of budgies."],[/^(.+)! Ne güzel isim\. Bak, omzuna kondu bile\.$/,'$1! What a lovely name. Look, it already sits with you.'],
 [/^Artık (\d+) tane taşıyabilirsin!$/,'You can carry $1 now!'],[/^Biraz daha sat, (.+) eksik$/,'Sell a bit more, you need $1'],[/^Biraz daha tüy gerek: (.+) eksik\. Bölüm oyna, kazan!$/,'You need $1 more. Play a level to earn it!'],[/^Hoş geldin (.+)!$/,'Welcome back, $1!'],
